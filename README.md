@@ -1,19 +1,24 @@
-# CE CLI 0.1.0-alpha.2 · macOS arm64 预发布版
+# CE CLI 0.1.0-alpha.3 · Windows x64 与 macOS arm64 预发布版
 
-CE 可在本地校验场景、回放输入、构建资源，并将脚本项目打包为单个离线 HTML 文件。本版支持按需加入 Web Audio 控制器、定位字体缺字和在字形上传后同步提交底图。
+CE 可以在本地校验场景、回放输入、构建资源并打包离线 HTML。本版新增 Windows 原生 CLI，支持从同一份纯色矩形场景生成 TikTok、快手、哔哩哔哩、小米小游戏及联盟快游戏工程。联盟目标需分别选择 OPPO 或 vivo。
 
-## 安装和自检
+## 安装与自检
 
-适用于 macOS 12 或更高版本的 Apple 芯片 Mac 和原生 arm64 终端。请阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.2/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
+阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.3/INSTALL.md)，或把这句话交给有终端权限的 AI 助手。
 
-> 请按 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.2/INSTALL.md 安装并自检 CE 0.1.0-alpha.2，告诉我实际版本和可直接运行的绝对路径。
+> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.3/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.3，告诉我实际版本和可直接运行的绝对路径。
 
-从 [v0.1.0-alpha.2 预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 下载 `ce-macos-arm64-0.1.0-alpha.2.zip`（1,121,019 字节）和[本版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.2/SHA256SUMS)。仓库根目录保留的校验单仅供 alpha.1 使用。GitHub 自动生成的源码归档仅含发行说明、校验文件和许可。ZIP 的 SHA-256 为 `178eff8414a177acf89097010d4fa1cb77669447f04a496010d6c3d94455057b`。
+从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)下载匹配的 ZIP 和[本版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.3/SHA256SUMS)，并与安装说明核对。仓库根目录的校验单仅适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
 
-安装按版本分开，不改 PATH。工具使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。摘要和验签不能证明发布者身份。若校验失败或系统拦截，请停止并保留安全设置。[上一预发布版](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)仍可单独下载。
+| 目标环境与下载 | 原生验证与限制 |
+| --- | --- |
+| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.3/ce-windows-x64-0.1.0-alpha.3.zip)，64 位 Windows PowerShell 5.1 | 仅在 Windows Server 2025 x64 用本地镜像验证安装与自检，未实测 Windows 10/11 桌面。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，无法保证跨系统版本兼容。 |
+| [macOS 12 及以上版本的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.3/ce-macos-arm64-0.1.0-alpha.3.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装与自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
 
-## 使用限制
+摘要校验不能证明发布者身份。若校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应报告引擎 `0.1.0-alpha.3` 和协议 `1`。回退时使用原版本的绝对路径。[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1) 仍可下载。
 
-纯脚本或预编译资源只需本包的 `ce`。含 `cargo` 资源的工程会运行本地构建脚本，需另备匹配的 Rust、Cargo、`wasm32-unknown-unknown` 目标、锁文件和离线依赖。只处理可信项目。包内 README 提供可直接运行的离线示例。本包不含游戏、平台 SDK 或开发者工具，资源构建仍需对应宿主加载。
+## 使用范围
 
-请保留 [CE 的 MIT 许可](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.txt)。分发含 CE 运行时的页面时请附上适用的版权和许可。使用 `playable.audio` 会自动附入 CE 许可。请另外核对音频、字体和其他素材的授权。
+两端均验证了小游戏工程生成。交互在模拟宿主验证，官方运行、审核与真机表现请逐端验证。未测不同 CPU 上的纹理编码性能。本包不含平台 SDK 或厂商工具。只构建可信项目，含 `cargo` 资源的工程可能执行本机代码，需另备 Rust、Cargo、Wasm 目标、锁文件和离线依赖。
+
+请保留各自 ZIP 内的 README、[CE 许可](LICENSE) 和 `THIRD_PARTY_NOTICES.txt`。Windows 包含额外的第三方声明。分发生成的页面或工程时，请保留适用的版权与许可，并另行核对素材授权。
