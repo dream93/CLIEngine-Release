@@ -1,93 +1,52 @@
-# CE CLI 0.0.0.1
+# CE CLI 0.1.0-alpha.1 · macOS arm64
 
-首个测试版，供 macOS Apple Silicon 用户验证场景配置、重放和生成离线 Playable。实测环境为 macOS 27.3、Apple M5。其他系统和芯片未验证。
+本包为 Apple Silicon 版预发布工具，对应标签 `v0.1.0-alpha.1` 和文件 `ce-macos-arm64-0.1.0-alpha.1.zip`。含一个原生 `ce`、中文说明、项目许可和第三方声明。可校验场景、回放输入、构建资源，并从本地脚本项目生成可单独打开的 Playable HTML。
 
-## 选择下载包
+## 下载
 
-从 [v0.0.0.1 发行页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.0.0.1) 下载下表中的一个 ZIP 和 `SHA256SUMS`，放到同一个空目录中。GitHub 自动生成的 Source code 归档只含说明、校验和许可文件。
+从 [v0.1.0-alpha.1 预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1) 下载 `ce-macos-arm64-0.1.0-alpha.1.zip`（1,112,135 字节）和 `SHA256SUMS`。GitHub 自动生成的 Source code 归档仅含说明、许可和校验文件。请使用上述 ZIP 安装命令行工具。
 
-| 版本 | 文件 | 选择建议 |
-| --- | --- | --- |
-| 免配版 | `ce-0.0.0.1-macos-arm64.zip` | 内含官方 Node.js。普通脚本项目可直接生成 Playable |
-| 轻量版 | `ce-0.0.0.1-macos-arm64-lite.zip` | 场景校验和重放无需依赖。生成 Playable 需自行准备下文指定的 Node.js |
+ZIP 的 SHA-256 为 `17bd80630e43124f136ff0030c07c0c1aec2759d4892b3cf59d03fecdfcfe943`。
 
-## 校验和运行
+## 适用范围
 
-在下载目录打开终端。以下命令默认选择免配版。轻量版用户请将第一行换成 `pkg=ce-0.0.0.1-macos-arm64-lite`。先确认校验结果为 `OK`，失败时请停止并重新下载。
+此包仅支持 macOS arm64。原生 CLI 可构建资源清单和对象，也可把纯脚本项目打包成离线 Playable。Web、微信和抖音的资源构建结果还需对应宿主加载。拼装完整小游戏工程、导入平台开发者工具和接入 SDK 均需另行配置。本包未随附 SDK 或工程拼装工具。
 
-```sh
-pkg=ce-0.0.0.1-macos-arm64
-grep -F "  $pkg.zip" SHA256SUMS | shasum -a 256 -c -
-```
+## 校验和安装
 
-CE 只有链接器生成的临时签名（ad hoc），未经 Apple Developer ID 签名或公证。浏览器下载的文件可能带有隔离标记，macOS 可能阻止运行。请保留系统安全设置，遇到阻止提示时停止，等待签名版本或联系设备管理员。
+将 ZIP 与同一次发行的 `SHA256SUMS` 放在同一空目录，先比对发行页公布的摘要，再执行以下命令。校验失败请停止。
 
 ```sh
-unzip "$pkg.zip"
-cd "$pkg"
+shasum -a 256 -c SHA256SUMS &&
+unzip ce-macos-arm64-0.1.0-alpha.1.zip &&
+cd ce-macos-arm64 &&
+codesign --verify --strict ./ce &&
+./ce --version &&
 ./ce describe --json
 ```
 
-免配版请保持目录完整，解压路径中不要使用英文冒号。请始终运行顶层的 `ce`。生成 Playable 时，免配版优先从自身目录使用原版签名的 Node.js 26.15.0，无需全局安装，不会把 Node.js 放入 HTML。
+两个查询都应返回 `ok` 为 true、`data.engine` 为 `0.1.0-alpha.1`，顶层 `version` 为协议号 1。命令失败时查看 `diagnostics` 和退出码。
 
-用 `describe` 查看帮助和版本。输出的 `data.engine` 为 `0.0.0.1`，顶层 `version` 为 JSON 协议版本 1。此版不支持 `--help` 和 `--version`。命令成功时退出码为 0 且 `ok` 为 true，失败时请查看 `diagnostics`。
+**签名限制**　本包只有链接器生成的临时签名（ad hoc），未经 Apple Developer ID 签名或公证，未验证从浏览器下载后的系统放行。校验和与本地验签不能证明发布者身份。macOS 可能阻止运行下载文件，遇到系统拦截请停止并联系设备管理员，保留系统安全设置。
 
-## 校验与重放
+## 制作最小离线页面
 
-继续在解压后的目录操作。以下命令在新的临时目录创建一份空场景，不需要 Node.js 或 Rust。
-
-```sh
-work=$(mktemp -d "${TMPDIR:-/tmp}/ce.XXXXXXXX") || exit 1
-printf '%s\n' '{"version":1,"display":{"design":[360,640],"viewport":[360,640]},"hz":30,"seed":7,"ticks":3,"palette":{},"sprites":[]}' > "$work/scene.json"
-./ce check --project "$work/scene.json"
-./ce run --project "$work/scene.json"
-./ce query --project "$work/scene.json" --tick 1
-./ce test --project "$work/scene.json"
-```
-
-`check` 校验结构，`run` 给出终态摘要，`query` 检查指定步，`test` 比较两次重放。最后一条命令应返回 `data.verified_steps` 为 3。
-
-## 生成一个离线页面
-
-免配版可以直接运行下面的命令。轻量版请先按下文的「轻量版运行时」一节准备 Node.js，然后回到这里。
-
-继续使用上一步创建的 `work` 目录。场景文件和 Playable 资源索引采用不同格式。索引的 `entry` 指向启动脚本的 ID，资源路径相对于索引所在目录。
+在上一步解压后的目录中运行。请先确认上一步的两个查询均成功，再在临时目录创建自己的资源索引和启动脚本，不需要 Node.js、Rust 或网络。
 
 ```sh
+work=$(mktemp -d) || exit 1
 printf '%s\n' '{"version":1,"entry":"boot","assets":[{"id":"boot","kind":"script","path":"boot.js"}]}' > "$work/index.json"
 printf '%s\n' 'document.body.textContent = "CE OK";' > "$work/boot.js"
 ./ce build --project "$work/index.json" --target playable
 shasum -a 256 "$work/.ce/playable/index.html"
-printf '%s\n' "$work/.ce/playable/index.html"
 ```
 
-构建成功后，`data.entry` 相对于索引目录，`data.fingerprint` 应与 HTML 的 SHA-256 一致。用现代浏览器打开最后一行指向的文件，应看到 **CE OK**。只需复制该 HTML 即可单独使用。手工修改过的输出须先移走再构建。
+成功后，`data.entry` 相对于索引目录，`data.fingerprint` 应与 HTML 的 SHA-256 一致。单独复制生成的 HTML，断网后用现代浏览器打开可见 **CE OK**。多项目可用 `--out-dir .ce/playable/my-game` 分开输出。只处理可信输入，失败时勿沿用之前的输出。
 
-- 使用 UTF-8 经典脚本。把本地依赖的 ID 放入脚本的 `imports` 数组，按依赖顺序合并。支持样式、JSON、媒体、Wasm 和许可文本。避免网络请求和动态加载。
-- 仅在使用 `cargo` 类型的资源时才需要另备 Rust、Cargo、`wasm32-unknown-unknown` 目标、锁文件和已缓存依赖。Cargo 构建脚本可能执行本机代码，请只处理可信项目。
-- `web`、`wechat`、`douyin` 目标生成场景资源清单和对象，接入对应宿主仍需单独完成。此包不含平台开发工具。
+生成的页面会包含按资源选择的浏览器运行时。对外分发含有 CE 运行时代码的页面时，请保留适用的 CE 版权及 MIT 许可。页面只会汇集项目提供的许可声明。涉及第三方脚本、字体或素材时，分发者须自行核对授权，随成品附所需声明。使用 `cargo` 类型的资源还需要相应 Rust、Cargo、`wasm32-unknown-unknown` 目标、锁文件和离线缓存，项目构建脚本可能执行本机代码。远程资源分包不能直接用于单文件 Playable。
 
-## 轻量版运行时
+## 验证范围
 
-使用轻量版且需要生成 Playable 时，请使用 **Node.js 26.15.0 macOS arm64 官方版**。若终端里已有该版本，可用 `node -p '[process.version, process.platform, process.arch]'` 确认。也可在当前终端单独准备，无需管理员权限或全局安装。以下命令从 [Node.js 官网](https://nodejs.org/dist/v26.15.0/) 下载，按[官方摘要](https://nodejs.org/dist/v26.15.0/SHASUMS256.txt)校验，解出运行时与许可，只在当前终端设置搜索路径。
+验证环境为 macOS 27.3、Apple M5。覆盖本机解压、CLI 查询、离线构建、桌面 Chrome 的 WebGPU 与 WebGL 2 触摸模拟。微信、抖音只覆盖本地宿主模拟。未验证其他芯片或系统、手机真机、商店审核及公证下载放行。此包不含游戏、平台 SDK、开发者工具或外部服务。
 
-```sh
-runtime=$(mktemp -d "${TMPDIR:-/tmp}/ce-node.XXXXXXXX") &&
-(
-  cd "$runtime" &&
-  curl -q -fL --proto '=https' -o node.tar.xz https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.xz &&
-  printf '%s\n' '301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f  node.tar.xz' | shasum -a 256 -c - &&
-  tar -xf node.tar.xz --strip-components 1 node-v26.15.0-darwin-arm64/bin/node node-v26.15.0-darwin-arm64/LICENSE &&
-  codesign --verify --strict bin/node &&
-  ./bin/node -p '[process.version, process.platform, process.arch]'
-) && export PATH="$runtime/bin:$PATH"
-```
-
-出现 `requires Node.js`、版本不匹配或签名校验失败时请停止，核对平台、版本和下载摘要。免配版出现 `Missing bundled Node.js` 时，请检查是否解压完整。
-
-
-两种版本的 Playable 都使用预编译的 V8 字节码。V8 构建、处理器特性或运行选项不同可能导致不兼容。只在构建成功后使用输出文件。
-
-## 许可
-
-CE CLI 采用 [MIT 许可](LICENSE)。第三方组件的许可与版权声明见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。 免配版内的官方 Node.js 单独附有完整的 `runtime/LICENSE`。
+CE 使用 MIT 许可，请保留 [LICENSE](LICENSE)。第三方许可与版权见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
