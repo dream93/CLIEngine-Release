@@ -1,52 +1,19 @@
-# CE CLI 0.1.0-alpha.1 · macOS arm64
+# CE CLI 0.1.0-alpha.2 · macOS arm64 预发布版
 
-本包为 Apple Silicon 版预发布工具，对应标签 `v0.1.0-alpha.1` 和文件 `ce-macos-arm64-0.1.0-alpha.1.zip`。含一个原生 `ce`、中文说明、项目许可和第三方声明。可校验场景、回放输入、构建资源，并从本地脚本项目生成可单独打开的 Playable HTML。
+CE 可在本地校验场景、回放输入、构建资源，并将脚本项目打包为单个离线 HTML 文件。本版支持按需加入 Web Audio 控制器、定位字体缺字和在字形上传后同步提交底图。
 
-## 下载
+## 安装和自检
 
-从 [v0.1.0-alpha.1 预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1) 下载 `ce-macos-arm64-0.1.0-alpha.1.zip`（1,112,135 字节）和 `SHA256SUMS`。GitHub 自动生成的 Source code 归档仅含说明、许可和校验文件。请使用上述 ZIP 安装命令行工具。
+适用于 macOS 12 或更高版本的 Apple 芯片 Mac 和原生 arm64 终端。请阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.2/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
 
-ZIP 的 SHA-256 为 `17bd80630e43124f136ff0030c07c0c1aec2759d4892b3cf59d03fecdfcfe943`。
+> 请按 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.2/INSTALL.md 安装并自检 CE 0.1.0-alpha.2，告诉我实际版本和可直接运行的绝对路径。
 
-## 适用范围
+从 [v0.1.0-alpha.2 预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 下载 `ce-macos-arm64-0.1.0-alpha.2.zip`（1,121,019 字节）和[本版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.2/SHA256SUMS)。仓库根目录保留的校验单仅供 alpha.1 使用。GitHub 自动生成的源码归档仅含发行说明、校验文件和许可。ZIP 的 SHA-256 为 `178eff8414a177acf89097010d4fa1cb77669447f04a496010d6c3d94455057b`。
 
-此包仅支持 macOS arm64。原生 CLI 可构建资源清单和对象，也可把纯脚本项目打包成离线 Playable。Web、微信和抖音的资源构建结果还需对应宿主加载。拼装完整小游戏工程、导入平台开发者工具和接入 SDK 均需另行配置。本包未随附 SDK 或工程拼装工具。
+安装按版本分开，不改 PATH。工具使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。摘要和验签不能证明发布者身份。若校验失败或系统拦截，请停止并保留安全设置。[上一预发布版](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)仍可单独下载。
 
-## 校验和安装
+## 使用限制
 
-将 ZIP 与同一次发行的 `SHA256SUMS` 放在同一空目录，先比对发行页公布的摘要，再执行以下命令。校验失败请停止。
+纯脚本或预编译资源只需本包的 `ce`。含 `cargo` 资源的工程会运行本地构建脚本，需另备匹配的 Rust、Cargo、`wasm32-unknown-unknown` 目标、锁文件和离线依赖。只处理可信项目。包内 README 提供可直接运行的离线示例。本包不含游戏、平台 SDK 或开发者工具，资源构建仍需对应宿主加载。
 
-```sh
-shasum -a 256 -c SHA256SUMS &&
-unzip ce-macos-arm64-0.1.0-alpha.1.zip &&
-cd ce-macos-arm64 &&
-codesign --verify --strict ./ce &&
-./ce --version &&
-./ce describe --json
-```
-
-两个查询都应返回 `ok` 为 true、`data.engine` 为 `0.1.0-alpha.1`，顶层 `version` 为协议号 1。命令失败时查看 `diagnostics` 和退出码。
-
-**签名限制**　本包只有链接器生成的临时签名（ad hoc），未经 Apple Developer ID 签名或公证，未验证从浏览器下载后的系统放行。校验和与本地验签不能证明发布者身份。macOS 可能阻止运行下载文件，遇到系统拦截请停止并联系设备管理员，保留系统安全设置。
-
-## 制作最小离线页面
-
-在上一步解压后的目录中运行。请先确认上一步的两个查询均成功，再在临时目录创建自己的资源索引和启动脚本，不需要 Node.js、Rust 或网络。
-
-```sh
-work=$(mktemp -d) || exit 1
-printf '%s\n' '{"version":1,"entry":"boot","assets":[{"id":"boot","kind":"script","path":"boot.js"}]}' > "$work/index.json"
-printf '%s\n' 'document.body.textContent = "CE OK";' > "$work/boot.js"
-./ce build --project "$work/index.json" --target playable
-shasum -a 256 "$work/.ce/playable/index.html"
-```
-
-成功后，`data.entry` 相对于索引目录，`data.fingerprint` 应与 HTML 的 SHA-256 一致。单独复制生成的 HTML，断网后用现代浏览器打开可见 **CE OK**。多项目可用 `--out-dir .ce/playable/my-game` 分开输出。只处理可信输入，失败时勿沿用之前的输出。
-
-生成的页面会包含按资源选择的浏览器运行时。对外分发含有 CE 运行时代码的页面时，请保留适用的 CE 版权及 MIT 许可。页面只会汇集项目提供的许可声明。涉及第三方脚本、字体或素材时，分发者须自行核对授权，随成品附所需声明。使用 `cargo` 类型的资源还需要相应 Rust、Cargo、`wasm32-unknown-unknown` 目标、锁文件和离线缓存，项目构建脚本可能执行本机代码。远程资源分包不能直接用于单文件 Playable。
-
-## 验证范围
-
-验证环境为 macOS 27.3、Apple M5。覆盖本机解压、CLI 查询、离线构建、桌面 Chrome 的 WebGPU 与 WebGL 2 触摸模拟。微信、抖音只覆盖本地宿主模拟。未验证其他芯片或系统、手机真机、商店审核及公证下载放行。此包不含游戏、平台 SDK、开发者工具或外部服务。
-
-CE 使用 MIT 许可，请保留 [LICENSE](LICENSE)。第三方许可与版权见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+请保留 [CE 的 MIT 许可](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.txt)。分发含 CE 运行时的页面时请附上适用的版权和许可。使用 `playable.audio` 会自动附入 CE 许可。请另外核对音频、字体和其他素材的授权。
