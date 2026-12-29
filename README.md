@@ -1,21 +1,31 @@
-# CE CLI 0.1.0-alpha.5 · Windows x64 与 macOS arm64 预发布版
+# CE CLI 0.1.0-alpha.6 · Windows x64 与 macOS arm64 预发布版
 
-本版新增输入录制、回放和逐帧查询。你可以录下灯塔场景中的点击，核对灯窗何时点亮，再把同一场景做成限时试玩。
+本版新增发行资源分包。Web、微信和抖音工程可以按场景和预制体拆分资源，先加载首场所需的内容，再按需加载共享资源。
 
 ## 安装与自检
 
-阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.5/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
+阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.6/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
 
-> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.5/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.5，告诉我实际版本和可直接运行的绝对路径。
+> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.6/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.6，告诉我实际版本和可直接运行的绝对路径。
 
-从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)下载本机 ZIP 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.5/SHA256SUMS)，按安装说明核对摘要。仓库根目录的校验单只适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
+从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)下载本机 ZIP 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/SHA256SUMS)，按安装说明核对摘要。仓库根目录的校验单只适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
 
 | 目标环境与下载 | 已测范围与限制 |
 | --- | --- |
-| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.5/ce-windows-x64-0.1.0-alpha.5.zip)，原生 64 位 Windows PowerShell 5.1 | 仅在托管的 Windows Server 2025 x64 上用本地镜像验证安装和自检，未实测 Windows 10/11 桌面。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，跨版本兼容性有限。 |
-| [macOS 12 及以上的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.5/ce-macos-arm64-0.1.0-alpha.5.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装和自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
+| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/ce-windows-x64-0.1.0-alpha.6.zip)，原生 64 位 Windows PowerShell 5.1 | 仅在托管的 Windows Server 2025 x64 上用本地镜像验证安装和自检，未实测 Windows 10/11 桌面。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，跨版本兼容性有限。 |
+| [macOS 12 及以上的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/ce-macos-arm64-0.1.0-alpha.6.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装和自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
 
-摘要和临时签名不能证明发布者身份。校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截时，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应返回引擎 `0.1.0-alpha.5` 和协议 `1`。请使用自检给出的绝对路径，回退时改用旧版原路径。旧版下载见 [alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
+摘要和临时签名不能证明发布者身份。校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截时，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应返回引擎 `0.1.0-alpha.6` 和协议 `1`。请使用自检给出的绝对路径，回退时改用旧版原路径。旧版下载见 [alpha.5](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)、[alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
+
+## 按场景和预制体分包
+
+用 `ce describe --json` 查看 `data.build.release`。按包内 README 为独立的发行索引配置引用，用 `--release` 或 `release.key_version` 启用。可以逐项指定归属，删除指定后恢复自动分包。运行配置编译为二进制。需要保留原始字节的外部 JSON 请声明为 `external`。
+
+宿主需使用同版 CE Wasm、可信清单和匹配的加载器。非 Playable 发行包需要隔离的密钥提供方。缺钥或认证失败时请停止，切勿将密钥交给 AI 或写入工程。离线 Playable 免密钥，场景试玩请使用独立的本地索引。
+
+- 首次升级前，缺少组名摘要的旧版 v3 加载器无法识别没有其他组引用的整组资源丢失。请从完整、可信的缓存升级，或在新目录重新构建。
+- 发行纹理默认使用有损 ASTC 8×8，灯塔边缘和光晕可能出现色差。可为单图指定 `"block":4` 提高精度。设备不支持或上传不兼容时回退至原图。认证失败不会触发回退。
+- 请保留旧版回放，在新版本中用原输入另行录制。
 
 ## 录下点击并核对第 12 步
 
