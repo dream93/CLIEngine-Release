@@ -1,21 +1,27 @@
-# CE CLI 0.1.0-alpha.6 · Windows x64 与 macOS arm64 预发布版
+# CE CLI 0.1.0-alpha.7 · Windows x64 与 macOS arm64 预发布版
 
-本版新增发行资源分包。Web、微信和抖音工程可以按场景和预制体拆分资源，先加载首场所需的内容，再按需加载共享资源。
+本版可核对单页构建、报告和 Stage 回放所用的 Wasm 模块。发行附件仅提供 CE 命令行工具和校验单，不含游戏示例、游戏 Wasm 或平台 SDK。
 
 ## 安装与自检
 
-阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.6/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
+阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.7/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
 
-> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.6/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.6，告诉我实际版本和可直接运行的绝对路径。
+> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.7/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.7，告诉我实际版本和可直接运行的绝对路径。
 
-从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)下载本机 ZIP 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/SHA256SUMS)，按安装说明核对摘要。仓库根目录的校验单只适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
+从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.7)下载本机 ZIP 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/SHA256SUMS)，按安装说明核对摘要。仓库根目录的校验单只适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
 
 | 目标环境与下载 | 已测范围与限制 |
 | --- | --- |
-| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/ce-windows-x64-0.1.0-alpha.6.zip)，原生 64 位 Windows PowerShell 5.1 | 仅在托管的 Windows Server 2025 x64 上用本地镜像验证安装和自检，未实测 Windows 10/11 桌面。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，跨版本兼容性有限。 |
-| [macOS 12 及以上的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/ce-macos-arm64-0.1.0-alpha.6.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装和自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
+| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/ce-windows-x64-0.1.0-alpha.7.zip)，原生 64 位 Windows PowerShell 5.1 | 仅在托管的 Windows Server 2025 x64 上用本地镜像验证安装和自检，未实测 Windows 10/11 桌面、SmartScreen 或 Windows 公网安装。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，跨版本兼容性有限。 |
+| [macOS 12 及以上的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/ce-macos-arm64-0.1.0-alpha.7.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装和自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
 
-摘要和临时签名不能证明发布者身份。校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截时，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应返回引擎 `0.1.0-alpha.6` 和协议 `1`。请使用自检给出的绝对路径，回退时改用旧版原路径。旧版下载见 [alpha.5](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)、[alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
+摘要和临时签名不能证明发布者身份。校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截时，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应返回引擎 `0.1.0-alpha.7` 和协议 `1`。请使用自检给出的绝对路径，回退时改用旧版原路径。旧版下载见 [alpha.6](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)、[alpha.5](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)、[alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
+
+## 核对 Wasm 模块
+
+先用 `ce describe --json` 查看 `data.build.playable.wasm_sha256` 和 `data.replay.wasm_sha256`。构建脚本索引时，`build --target playable` 在 `data.wasm_sha256` 按资源 ID 返回可达模块的 SHA-256，`report` 在 `data.build.wasm_sha256` 返回对应摘要。
+
+对支持 Stage 的工程，将 `record`、`replay`、`inspect` 返回的 `data.wasm_sha256.game` 与构建结果及宿主实际加载的模块对照。摘要相同只能确认模块内容一致。整页请另核 `fingerprint`，触控、存档和真机表现需在相应宿主中验证。
 
 ## 按场景和预制体分包
 
