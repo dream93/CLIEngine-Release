@@ -1,30 +1,30 @@
-# 安装 CE 0.1.0-alpha.6 命令行工具
+# 安装 CE 0.1.0-alpha.7 命令行工具
 
 适用于 macOS 12 及以上的 Apple 芯片 Mac 和 Windows 10/11 x64。 需要访问公开的 GitHub 发行文件，只使用系统命令。无需登录、源码、管理员权限或预装开发工具。
 
 可把这一句交给具有终端权限的 AI 助手。
 
-> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.6/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.6，告诉我实际版本和可直接运行的绝对路径。
+> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.7/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.7，告诉我实际版本和可直接运行的绝对路径。
 
-先确认说明来自[本版本的发行仓](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.6/INSTALL.md)，核对[发行页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)的摘要并审阅命令。不要执行远程脚本。系统与架构不匹配、校验失败或系统拦截时请停止，保留原有系统安全设置。
+先确认说明来自[本版本的发行仓](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.7/INSTALL.md)，核对[发行页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.7)的摘要并审阅命令。不要执行远程脚本。系统与架构不匹配、校验失败或系统拦截时请停止，保留原有系统安全设置。
 
-安装不会更改 PATH。请使用自检输出的绝对路径，在版本目录之外创建工程。版本目录只保留原有四个文件。包内 README 中的相对路径示例供手动解压使用。
+安装不会更改 PATH。请使用自检输出的绝对路径，在版本目录之外创建工程。版本目录只保留原有四个文件。包内 README 中的相对路径示例供手动解压使用。升级前保留上一版目录和回放原件。安装或自检失败时沿用旧版绝对路径。安装成功后按 README 核对单页与回放使用的 Wasm 摘要。
 
 ## Windows 10/11 x64 安装和自检
 
-仅在原生 64 位 Windows PowerShell 5.1 中执行以下完整代码块。ZIP 的 SHA-256 为 `e195d6c02390b95663d76dc56f4e0a6befe39d772b3180df42a3fce4ce263451`。ce.exe 未使用 Authenticode 签名。若 SmartScreen 或其他系统策略拦截，请停止。只在报告 OK 后使用输出的绝对路径。复装会核对已有文件，升级按版本并存，失败时使用旧版原路径。
+仅在原生 64 位 Windows PowerShell 5.1 中执行以下完整代码块。ZIP 的 SHA-256 为 `11de044d2945daf704526640d8c49633550fde50067f2310783056de692818c6`。ce.exe 未使用 Authenticode 签名。若 SmartScreen 或其他系统策略拦截，请停止。只在报告 OK 后使用输出的绝对路径。复装会核对已有文件，升级按版本并存，失败时使用旧版原路径。
 
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $version = '0.1.0-alpha.6'
-  $base = 'https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6/'
-  $archive = 'ce-windows-x64-0.1.0-alpha.6.zip'
-  $digest = 'e195d6c02390b95663d76dc56f4e0a6befe39d772b3180df42a3fce4ce263451'
+  $version = '0.1.0-alpha.7'
+  $base = 'https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/'
+  $archive = 'ce-windows-x64-0.1.0-alpha.7.zip'
+  $digest = '11de044d2945daf704526640d8c49633550fde50067f2310783056de692818c6'
   $pins = [Collections.Hashtable]::new([StringComparer]::Ordinal)
-  $pins.Add('ce.exe', '5f405413dc2373489cc9e8da88a82f9cb582ea5345b867c5e6db08afac7a4c37')
-  $pins.Add('README.md', '8657928d1c334bb38806832e2af8f050742fbc2e9f82088991900127736ae2f5')
+  $pins.Add('ce.exe', '3f7105f59c2fa82fa2fa2b9e6afd93af61885bc2a6c2c998382c245324af454d')
+  $pins.Add('README.md', '4ea310916ee5a5aceb8ca068b4b0847d4bfdce8447fbbc4b843d188cf3941f4b')
   $pins.Add('LICENSE', '12b6dabfe52c80e70c84ab7f986a1d0652c512516a8161b1bdb62ea4d668f422')
   $pins.Add('THIRD_PARTY_NOTICES.txt', '1833de8e616139d48d708d5de39b83ad83b60313af82036a927043ed94d827f2')
 
@@ -85,7 +85,7 @@
       $sums = Get-ReleaseFile 'SHA256SUMS'
       $step = 'verify SHA256SUMS'
       $mac = 'ce-macos-arm64-' + $version + '.zip'
-      $pattern = '\Af38fd152955bbf4c84b2ea2004af57ecd7129f607119c9816bab6fdc0780efb5  ' + [regex]::Escape($mac) + '\n' + $digest + '  ' + [regex]::Escape($archive) + '\n\z'
+      $pattern = '\A1c8f0f428fa336a02edfc91a740c085acf0b122acd85f89a5e916bee584f8cb9  ' + [regex]::Escape($mac) + '\n' + $digest + '  ' + [regex]::Escape($archive) + '\n\z'
       if ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($sums)) -cnotmatch $pattern) {
         throw 'Unexpected release manifest'
       }
@@ -157,7 +157,7 @@
 
 ## macOS arm64 安装和自检
 
-仅在 Apple 芯片 Mac 的原生 arm64 终端使用 `/bin/sh` 执行整个代码块。只有退出码为 0 且最后一行报告成功才可继续。遇到失败请报告失败阶段。ZIP 的 SHA-256 为 `f38fd152955bbf4c84b2ea2004af57ecd7129f607119c9816bab6fdc0780efb5`。
+仅在 Apple 芯片 Mac 的原生 arm64 终端使用 `/bin/sh` 执行整个代码块。只有退出码为 0 且最后一行报告成功才可继续。遇到失败请报告失败阶段。ZIP 的 SHA-256 为 `1c8f0f428fa336a02edfc91a740c085acf0b122acd85f89a5e916bee584f8cb9`。
 
 ```sh
 (
@@ -165,10 +165,10 @@
   PATH=/usr/bin:/bin:/usr/sbin:/sbin
   export PATH
   umask 077
-  version='0.1.0-alpha.6'
-  source_url='https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.6'
-  archive='ce-macos-arm64-0.1.0-alpha.6.zip'
-  digest='f38fd152955bbf4c84b2ea2004af57ecd7129f607119c9816bab6fdc0780efb5'
+  version='0.1.0-alpha.7'
+  source_url='https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7'
+  archive='ce-macos-arm64-0.1.0-alpha.7.zip'
+  digest='1c8f0f428fa336a02edfc91a740c085acf0b122acd85f89a5e916bee584f8cb9'
   fail() { printf 'CE %s 安装失败，%s\n' "$version" "$1" >&2; exit 1; }
   [ "$(/usr/bin/uname -s)" = Darwin ] && [ "$(/usr/bin/uname -m)" = arm64 ] ||
     fail '需要原生 macOS arm64 终端'
@@ -200,7 +200,7 @@
       /usr/bin/curl -q --proto '=https' --proto-redir '=https' -fsSL --max-time 120 \
         -o "$file" "$source_url/$file" || fail "下载 $file"
     done
-    printf '%s\n' 'f38fd152955bbf4c84b2ea2004af57ecd7129f607119c9816bab6fdc0780efb5  ce-macos-arm64-0.1.0-alpha.6.zip' 'e195d6c02390b95663d76dc56f4e0a6befe39d772b3180df42a3fce4ce263451  ce-windows-x64-0.1.0-alpha.6.zip' | /usr/bin/cmp -s - SHA256SUMS ||
+    printf '%s\n' '1c8f0f428fa336a02edfc91a740c085acf0b122acd85f89a5e916bee584f8cb9  ce-macos-arm64-0.1.0-alpha.7.zip' '11de044d2945daf704526640d8c49633550fde50067f2310783056de692818c6  ce-windows-x64-0.1.0-alpha.7.zip' | /usr/bin/cmp -s - SHA256SUMS ||
       fail '发行校验单与此版本不符'
     printf '%s  %s\n' "$digest" "$archive" | /usr/bin/shasum -a 256 -c - || fail '压缩包校验'
     /usr/bin/ditto -x -k "$archive" "$work/unpacked" || fail '解压'
@@ -217,7 +217,7 @@
   for file in ce README.md LICENSE THIRD_PARTY_NOTICES.txt; do
     [ -f "$dir/$file" ] && [ ! -L "$dir/$file" ] || fail "缺少普通文件 $file"
   done
-  (cd "$dir" && printf '%s\n' 'c33fc03af3aaccaf3d3f2ad7b6ad9dffbba327e5ff69aaeb37d6e4a24d9a59bd  ce' '12b6dabfe52c80e70c84ab7f986a1d0652c512516a8161b1bdb62ea4d668f422  LICENSE' 'c37da2d72530d16aa32e0920c5bee82c095d78412c54930e83a4fe2370234361  THIRD_PARTY_NOTICES.txt' '1aa1feb264795b9d4319934b99f026377d78c429cf8427b0d4b82b7473d6263b  README.md' | /usr/bin/shasum -a 256 -c -) ||
+  (cd "$dir" && printf '%s\n' '2cc8da3f3768748998d7b7d219c2774914ac101a217bf641c083656c38d96ae3  ce' '12b6dabfe52c80e70c84ab7f986a1d0652c512516a8161b1bdb62ea4d668f422  LICENSE' 'c37da2d72530d16aa32e0920c5bee82c095d78412c54930e83a4fe2370234361  THIRD_PARTY_NOTICES.txt' '006a2b10f256cae6b274535f38de8ad18b6afc6e8ae5797cbefcc1b6eced0176  README.md' | /usr/bin/shasum -a 256 -c -) ||
     fail '版本目录存在冲突或内容不完整，已保留原文件'
   [ -x "$dir/ce" ] || fail '命令不可执行，请检查版本目录'
   /usr/bin/codesign --verify --strict --all-architectures "$dir/ce" || fail '代码签名校验'
@@ -241,8 +241,8 @@
 当前终端和之后的会话都能通过以下完整路径调用。若 PATH 中已有同名程序，请继续使用这里的路径。安装过程不修改 PATH 或 shell 启动文件。
 
 ```sh
-"$HOME/.cliengine/v0.1.0-alpha.6/ce" --version
-"$HOME/.cliengine/v0.1.0-alpha.6/ce" describe --json
+"$HOME/.cliengine/v0.1.0-alpha.7/ce" --version
+"$HOME/.cliengine/v0.1.0-alpha.7/ce" describe --json
 ```
 
 同版本再次执行会在本地复核文件和命令。已有目录冲突时先检查和备份，安装命令不会替换它。若遇到安装锁，请等正在执行的安装结束。确认没有安装进程后，才可手动移除空锁目录 `$HOME/.cliengine/.install.lock`。
