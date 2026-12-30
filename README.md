@@ -1,52 +1,42 @@
-# CE CLI 0.1.0-alpha.7 · Windows x64 与 macOS arm64 预发布版
+# CE CLI 0.1.0 正式版 · macOS arm64
 
-本版可核对单页构建、报告和 Stage 回放所用的 Wasm 模块。发行附件仅提供 CE 命令行工具和校验单，不含游戏示例、游戏 Wasm 或平台 SDK。
+本次仅发布 macOS arm64，Windows 版暂缓。本版需要 macOS 12 或更高版本的 Apple 芯片 Mac 和原生 arm64 终端。[查看发行说明](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0)
 
 ## 安装与自检
 
-阅读[本版安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.7/INSTALL.md)，或把下面这句话交给有终端权限的 AI 助手。
+打开[固定版本安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0/INSTALL.md)，先审阅命令，再完整执行安装段。也可以把下面这句话交给有终端权限的 AI 助手。
 
-> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0-alpha.7/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0-alpha.7，告诉我实际版本和可直接运行的绝对路径。
+> 请读取 https://raw.githubusercontent.com/dream93/CLIEngine-Release/v0.1.0/INSTALL.md ，自动识别系统和架构，仅按匹配段落安装并自检 CE 0.1.0，用安装器输出的绝对路径核对 data.engine 为 0.1.0，不符就停止。告诉我实际版本和带引号的完整调用命令，不要通过 PATH 查找 CE。
 
-从[预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.7)下载本机 ZIP 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/SHA256SUMS)，按安装说明核对摘要。仓库根目录的校验单只适用于 alpha.1。GitHub 自动生成的源码归档不含 CLI。
+下载 [ce-macos-arm64-0.1.0.zip](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0/ce-macos-arm64-0.1.0.zip) 和[同版 SHA256SUMS](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0/SHA256SUMS)。本版清单只有一行。仓库根目录的校验单属于 alpha.1，GitHub 自动生成的源码归档不含 CLI。
 
-| 目标环境与下载 | 已测范围与限制 |
-| --- | --- |
-| [Windows 10/11 x64](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/ce-windows-x64-0.1.0-alpha.7.zip)，原生 64 位 Windows PowerShell 5.1 | 仅在托管的 Windows Server 2025 x64 上用本地镜像验证安装和自检，未实测 Windows 10/11 桌面、SmartScreen 或 Windows 公网安装。程序未用 Authenticode 签名，依赖系统自带的 `msvcrt.dll` 等组件，跨版本兼容性有限。 |
-| [macOS 12 及以上的 Apple 芯片 Mac](https://github.com/dream93/CLIEngine-Release/releases/download/v0.1.0-alpha.7/ce-macos-arm64-0.1.0-alpha.7.zip)，原生 arm64 终端 | 在 macOS 27.3 arm64 验证安装和自检，未实测最低系统版本。使用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。 |
+```text
+72b1906a7cb54c28ab15b730f31a8fa1fe43ebc6bbd44b36bbc682a1292e88e8  ce-macos-arm64-0.1.0.zip
+```
 
-摘要和临时签名不能证明发布者身份。校验失败或遇到 SmartScreen、Gatekeeper 或组织策略拦截时，请停止并保留安全设置。安装按版本分目录，不修改 PATH。自检应返回引擎 `0.1.0-alpha.7` 和协议 `1`。请使用自检给出的绝对路径，回退时改用旧版原路径。旧版下载见 [alpha.6](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)、[alpha.5](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)、[alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2) 和 [alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
+在 macOS 27.3 arm64 上，以本地镜像验证了安装、自检、从 alpha.7 直接升级及失败回退。未实测最低系统版本或浏览器下载带隔离标记后的首次运行。
 
-## 核对 Wasm 模块
+程序只有链接器生成的 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。严格验签通过只说明签名完整。本机 `spctl` 评估返回 `rejected`，未带隔离标记的命令行安装与启动成功。Gatekeeper 或组织策略仍可能拦截。遇到拦截、校验失败或系统不匹配时请停止，保留安全设置。
 
-先用 `ce describe --json` 查看 `data.build.playable.wasm_sha256` 和 `data.replay.wasm_sha256`。构建脚本索引时，`build --target playable` 在 `data.wasm_sha256` 按资源 ID 返回可达模块的 SHA-256，`report` 在 `data.build.wasm_sha256` 返回对应摘要。
+## 从 alpha.7 升级与回退
 
-对支持 Stage 的工程，将 `record`、`replay`、`inspect` 返回的 `data.wasm_sha256.game` 与构建结果及宿主实际加载的模块对照。摘要相同只能确认模块内容一致。整页请另核 `fingerprint`，触控、存档和真机表现需在相应宿主中验证。
+首次升级前备份工程、索引和原回放，保留旧程序目录。安装目录按版本分开，安装器不会修改 PATH。若旧版排在 PATH 前，直接运行 `ce` 仍可能启动旧版。请用自检输出的完整路径运行本版，工程放在安装目录之外。
 
-## 按场景和预制体分包
+```sh
+"$HOME/.cliengine/v0.1.0/ce" --version --json
+"$HOME/.cliengine/v0.1.0/ce" describe --json
+```
 
-用 `ce describe --json` 查看 `data.build.release`。按包内 README 为独立的发行索引配置引用，用 `--release` 或 `release.key_version` 启用。可以逐项指定归属，删除指定后恢复自动分包。运行配置编译为二进制。需要保留原始字节的外部 JSON 请声明为 `external`。
+两项都应返回 `ok=true`、`version=1`、`data.engine="0.1.0"`。在第二项中确认 `data.cpm.version=1`。失败时停止使用新目录。若曾按 [alpha.7 安装说明](https://github.com/dream93/CLIEngine-Release/blob/v0.1.0-alpha.7/INSTALL.md)安装，回退时用 `"$HOME/.cliengine/v0.1.0-alpha.7/ce" --version --json` 确认旧版，再用旧程序和备份的原工程、原回放。alpha.7 无法读取新增的 CPM 引用。
 
-宿主需使用同版 CE Wasm、可信清单和匹配的加载器。非 Playable 发行包需要隔离的密钥提供方。缺钥或认证失败时请停止，切勿将密钥交给 AI 或写入工程。离线 Playable 免密钥，场景试玩请使用独立的本地索引。
+**请用录制时的版本读取回放。** 实测用 0.1.0 读取 alpha.7 的记录时，`replay` 和 `inspect` 均以退出码 5 报告引擎版本不符。请保留原记录和对应工程，用原输入在新版中另行录制到新文件。回退时也不要用 alpha.7 读取新版记录。
 
-- 首次升级前，缺少组名摘要的旧版 v3 加载器无法识别没有其他组引用的整组资源丢失。请从完整、可信的缓存升级，或在新目录重新构建。
-- 发行纹理默认使用有损 ASTC 8×8，灯塔边缘和光晕可能出现色差。可为单图指定 `"block":4` 提高精度。设备不支持或上传不兼容时回退至原图。认证失败不会触发回退。
-- 请保留旧版回放，在新版本中用原输入另行录制。
+## 管理开发依赖
 
-## 录下点击并核对第 12 步
+用 `"$HOME/.cliengine/v0.1.0/ce" cpm --help` 查看命令。没有包依赖的工程可以沿用原索引。已有 CPM 依赖的工程应保留 `cpm.json` 和 `cpm-lock.json`，核实来源与摘要。项目具备本地包源或已缓存依赖时，在项目目录运行 `"$HOME/.cliengine/v0.1.0/ce" cpm install --locked --offline`。缺少缓存时先确认可信来源，勿把凭据写入地址。
 
-下面的 `ce` 代表本版绝对路径。在安装目录之外的空目录逐条运行。输出文件须使用新名称。
+请保留 ZIP 内的 README、LICENSE 和 THIRD_PARTY_NOTICES.txt。本版附件仅含命令行工具包和校验单，不含游戏工程、游戏 Wasm 或平台 SDK。
 
-1. 用 `ce init` 创建灯塔工程。运行 `ce record --project game.json --out lamp.record.json`，录制场景自带的点击。
-2. 运行 `ce inspect --project game.json --record lamp.record.json --tick 12 --entity lamp`。灯窗此时已点亮，`data.entity.active` 应为 `true`。
-3. 运行 `ce replay --project game.json --record lamp.record.json --tick 12 --screenshot lamp-12.png`。它会核对全程并导出第 12 步的 CPU 离屏截图。若回放或断言不符，退出码为 5，首个差异见 `diagnostics[0].field`。
+## 历史版本
 
-## 制作限时试玩
-
-按包内 README 的五秒示例，在工程索引中配置关卡、时长和结束按钮，再用 `ce build --project game.json --target playable --trial demo` 生成可重玩的离线单页。修改工程后请另行录制。微信、抖音、Web 和 Playable 可分别配置试玩。试玩支持本地纯色场景和调色板，不会自动转换任意脚本游戏。
-
-Unity Ads 和 AppLovin 可分别导出单页。在本地文件地址末尾添加 `#preview` 后重新加载即可预览，预览时禁止跳转。投放前请核对商店配置、宿主接口和整页大小。离线预览不能代替渠道审核、真实广告环境或真机测试。
-
-小游戏工程支持 TikTok、快手、哔哩哔哩、小米及联盟快游戏（OPPO 或 vivo）。模拟结果不能代替厂商工具验证、审核或真机测试。包中不含平台 SDK 或厂商工具。只构建可信工程，含 `cargo` 资源的项目可能执行本机代码，需另备 Rust、Cargo、Wasm 目标、锁文件和离线依赖。
-
-请保留各自 ZIP 内的 README、[CE 许可](LICENSE) 和 `THIRD_PARTY_NOTICES.txt`。Windows 包含额外的第三方声明。分发生成的页面或工程时，保留适用的版权与许可，并另行核对素材授权。
+旧版 Windows x64 可从 [alpha.7 预发布页](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.7)取得，请遵循该版本的安装说明、限制和校验单。其余历史版本见 [alpha.6](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.6)、[alpha.5](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.5)、[alpha.4](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.4)、[alpha.3](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.3)、[alpha.2](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.2)、[alpha.1](https://github.com/dream93/CLIEngine-Release/releases/tag/v0.1.0-alpha.1)。
